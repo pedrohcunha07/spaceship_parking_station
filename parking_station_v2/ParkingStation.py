@@ -72,7 +72,7 @@ class ParkingStation:
 
         except KeyError:
             # If the ship model does not exist, print an error message.
-            print(colored("\nERRO:", "red", attrs="bold" + f" O modelo de nave {ship_model} não é aceito.\n"))
+            print(colored("\nERRO:", "red", attrs=["bold"]) + f" O modelo de nave {ship_model} não é aceito.\n")
 
 
 
@@ -92,9 +92,9 @@ class ParkingStation:
             return f"\nO preço a ser pago pela nave {ship_name} é: $${price:,.2f}"
         
         except KeyError:
-            print(colored("\nERRO:", "red", attrs="bold" + " Nave não se encontra no sistema.\n"))
+            print(colored("\nERRO:", "red", attrs=["bold"]) + " Nave não se encontra no sistema.\n")
         except ValueError:
-            print(colored("\nERRO:", "red", attrs="bold" + " Valor inválido.\n"))
+            print(colored("\nERRO:", "red", attrs=["bold"]) + " Valor inválido.\n")
 
         
 
@@ -104,7 +104,7 @@ class ParkingStation:
             print('\nO pátio está vazio.')
             return
 
-        print("="*12,colored("\nNAVES NO PÁTIO", "green", attrs="bold"),"="*12)
+        print("="*12,colored("\nNAVES NO PÁTIO", "green", attrs=["bold"]),"="*12)
         for ship_name, ship_model in self.parking_lot.items():
             print(f'Nave: {ship_name} | Modelo: {ship_model}')
         print("="*40)
@@ -119,9 +119,9 @@ def get_valid_hours() -> float:
         try:
             time = float(input("\nQuanto tempo (em horas) ficou no pátio? ").strip())
             if time <= 0:
-                print(colored("\nERRO:", "red", attrs="bold" + " O tempo deve ser maior que zero.\n"))
+                print(colored("\nERRO:", "red", attrs=["bold"]) + " O tempo deve ser maior que zero.\n")
                 continue
             return time
         
         except ValueError:
-            print(colored("\nERRO:", "red", attrs="bold" + "Por favor, digite um número inteiro válido.\n"))
+            print(colored("\nERRO:", "red", attrs=["bold"]) + "Por favor, digite um número inteiro válido.\n")
