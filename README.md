@@ -10,11 +10,11 @@ e.g:
 | Model | Price |
 | :--- | :--- |
 | `X-Wing` | 15.00 | -> Spaceship model | Spaceship price per hour parked at the station
-| `Falcon`: 50.80 |
-| `Tie Fighter`: 15.0 |
-| `Destroyer`: 300.59 |
-| `Light Cruiser`: 200.00 |
-| `Command Cruiser`: 300.00 |
+| `Falcon` | 50.80 |
+| `Tie Fighter` | 15.0 |
+| `Destroyer` | 300.59 |
+| `Light Cruiser` | 200.00 |
+| `Command Cruiser` | 300.00 |
 
 ### V1
 This project started as a trial to create a program based on the **CS50P** course **Introduction to Programming with Python**, made after I learned about **EAFP/LBYL** on try/except cases.
