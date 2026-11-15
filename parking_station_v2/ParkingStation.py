@@ -1,4 +1,6 @@
 import csv
+from pathlib import Path
+from termcolor import colored, cprint
 
 DEFAULT_PRICES = {
     "X-Wing": 10.0,
@@ -10,16 +12,18 @@ DEFAULT_PRICES = {
 }
 
 class ParkingStation:
-    def __init__(self, price_sheet: dict[str, float] | None = None, capacity: int = 10, csv_file_name: str = "parking_lot.csv"):       
+    def __init__(self, price_sheet: dict[str, float] | None = None, capacity: int = 10, csv_file_name: str | Path | None = None):
         # If price_sheet is None, initialize it as an empty dictionary
         self.price_sheet = price_sheet if price_sheet is not None else DEFAULT_PRICES.copy() 
         
         # If capacity is None, initialize it as 0
         self.capacity = capacity if capacity is not None else 0       
-        self.csv_file_name = csv_file_name   
+        self.csv_file_name = csv_file_name if csv_file_name is not None else Path(__file__).with_name("parking_lot.csv")
 
         # Dictionary to store the parked ships, where the key is the ship name and the value is the ship model                                
-        self.parking_lot: dict[str, str] = {}                             
+        self.parking_lot: dict[str, str] = {}   
+
+        self.headers = ["Ship Name", "Ship Model"]  # Headers for the CSV file                          
 
         self.load_from_csv()
 
@@ -31,7 +35,7 @@ class ParkingStation:
             with open(self.csv_file_name, "r") as read_file:
                 reader = csv.reader(read_file)
                 for row in reader:
-                    if row:
+                    if row and row != self.headers:
                         ship_name, ship_model = row
                         self.parking_lot[ship_name] = ship_model
         except FileNotFoundError:
@@ -43,6 +47,7 @@ class ParkingStation:
         """
         with open(self.csv_file_name, "w", newline="") as write_file:
             writer = csv.writer(write_file)
+            writer.writerow(self.headers)
             for ship_name, ship_model in self.parking_lot.items():
                 writer.writerow([ship_name, ship_model])
 
@@ -52,7 +57,7 @@ class ParkingStation:
         Park a ship in the parking lot. If the parking lot is full, print an error message.
         """
         if len(self.parking_lot) >= self.capacity:
-            print("ERRO: O pátio está cheio. Não é possível estacionar mais naves.")
+            print(colored("\nERRO:", "red", attrs="bold") + " O pátio está cheio. Não é possível estacionar mais naves\n")
             return
 
         try:
@@ -63,13 +68,12 @@ class ParkingStation:
             self.parking_lot[ship_name] = ship_model
             self.save_to_csv()
 
-            print(f'Nave {ship_name} adicionada ao pátio com sucesso!')
+            cprint(f"\nNave {ship_name} adicionada ao pátio com sucesso!\n", "blue")
 
         except KeyError:
             # If the ship model does not exist, print an error message.
-            print(f'ERRO: O modelo de nave {ship_model} não é aceito.')
+            print(colored("\nERRO:", "red", attrs="bold" + f" O modelo de nave {ship_model} não é aceito.\n"))
 
-        self.save_to_csv()
 
 
     def release_ship(self, ship_name: str) -> float:
@@ -85,22 +89,22 @@ class ParkingStation:
             release_ship_model = self.parking_lot.pop(ship_name)
             self.save_to_csv()
 
-            return f"O preço a ser pago pela nave {ship_name} é: $${price:,.2f}"
+            return f"\nO preço a ser pago pela nave {ship_name} é: $${price:,.2f}"
         
         except KeyError:
-            print('ERRO: Nave não se encontra no sistema.')
+            print(colored("\nERRO:", "red", attrs="bold" + " Nave não se encontra no sistema.\n"))
         except ValueError:
-            print('ERRO: Valor inválido.')
+            print(colored("\nERRO:", "red", attrs="bold" + " Valor inválido.\n"))
 
         
 
     def display_parking_lot(self) -> None:
         """Display the ships currently in the parking lot"""
         if not self.parking_lot:
-            print('O pátio está vazio.')
+            print('\nO pátio está vazio.')
             return
 
-        print("="*12,"NAVES NO PÁTIO","="*12)
+        print("="*12,colored("\nNAVES NO PÁTIO", "green", attrs="bold"),"="*12)
         for ship_name, ship_model in self.parking_lot.items():
             print(f'Nave: {ship_name} | Modelo: {ship_model}')
         print("="*40)
@@ -113,11 +117,11 @@ def get_valid_hours() -> float:
     """
     while True:
         try:
-            time = float(input("Quanto tempo (em horas) ficou no pátio? ").strip())
+            time = float(input("\nQuanto tempo (em horas) ficou no pátio? ").strip())
             if time <= 0:
-                print('ERRO: O tempo deve ser maior que zero.')
+                print(colored("\nERRO:", "red", attrs="bold" + " O tempo deve ser maior que zero.\n"))
                 continue
             return time
         
         except ValueError:
-            print("ERRO: Por favor, digite um número inteiro válido.")
+            print(colored("\nERRO:", "red", attrs="bold" + "Por favor, digite um número inteiro válido.\n"))
