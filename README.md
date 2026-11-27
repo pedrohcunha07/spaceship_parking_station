@@ -18,4 +18,4 @@ e.g:
 
 ### V1
 This project started as a trial to create a program based on the **CS50P** course **Introduction to Programming with Python**, made after I learned about **EAFP/LBYL** on try/except cases.
-The 1st version has a pre-existing dictionary with the ship model and its price, and functions to use as the menu on the main function, with some hard conditional structure of if/else and exceptions.
+The 1st version has a pre-existing dictionary with the ship model and its price, and functions to use as the menu on the main function, with some hard made conditional structure of if/else and exceptions.
