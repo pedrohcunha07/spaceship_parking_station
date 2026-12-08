@@ -1,7 +1,9 @@
 # Space Parking Lot
 ## Parking lot register for Spaceships
 
-This project demonstrates the use of Python's POO Fundamentals, just as the basics like functions, conditionals, and exceptions cases.
+This project turned out to be the final project for the CS50's course **CS50P Introduction to Programming with Python by Harvard University** through the **edX** website. Inspired by a regular parking lot system, but based on the Star Wars universe as something I enjoy a lot and really liked making.
+
+This project demonstrates the use of Python's POO Fundamentals, just as the basics like functions, conditionals, and exceptions cases. To CSV reading, writing and saving.
 
 ### Overview
 This program allows you to register your spaceship, its name and model, based on a pre-existing dictionary of spaceship models, and if there's no dictionary, the program uses the default one.
