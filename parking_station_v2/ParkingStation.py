@@ -20,7 +20,7 @@ class ParkingStation:
         self.capacity = capacity if capacity is not None else 0
         
         # Converts csv_file_name to Path (if it is given as str) so it can be used with Path methods. 
-        # If the user don'r input a file name (either an existing one or a new one), it uses the default one
+        # If the user don't input a file name (either an existing one or a new one), it uses the default one
         self.csv_file_name = Path(csv_file_name) if csv_file_name is not None else Path(__file__).with_name("parking_lot.csv")
 
         # Dictionary to store the parked ships, where the key is the ship name and the value is the ship model                                
