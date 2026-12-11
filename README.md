@@ -26,5 +26,5 @@ The 1st version has a pre-existing dictionary with the ship model and its price,
 ### V2
 ...
 
-How to install
+## How to install
 ...
