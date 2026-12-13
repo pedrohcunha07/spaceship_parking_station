@@ -4,7 +4,6 @@ from termcolor import colored, cprint
 
 DEFAULT_PRICES = {
     "X-Wing": 10.0,
-    "Falcon": 50.80,
     "Tie Fighter": 15.0,
     "Destroyer": 300.59,
     "Light Cruiser": 200.00,
@@ -103,7 +102,7 @@ class ParkingStation:
             release_ship_model = self.parking_lot.pop(ship_name)
             self.save_to_csv()
 
-            return f"\nO preço a ser pago pela nave {ship_name} é: $${price:,.2f}"
+            print(f"\nO preço a ser pago pela nave {ship_name} é: $${price:,.2f}\n")
         
         except KeyError as e:
             print(colored(f"\n{e}:", "red", attrs=["bold"]) + " Nave não se encontra no sistema.\n")
