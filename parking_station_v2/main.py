@@ -16,17 +16,25 @@ def main():
 
             options = int(input("Escolha uma opção: ").strip())
 
-            if options == 0:
-                cprint("\nSistema encerrado. Até logo!", "white", "on_black", attrs=["bold"])
-                break
+            match options:
+                case 0:
+                    cprint("\nSistema encerrado. Até logo!", "white", "on_black", attrs=["bold"])
+                    break
 
-            if options == 1:
-                ship_name = str(input("\nQual o nome da nave? ")).strip().title()
-                ship_model = str(input("Qual o modelo da nave? ")).strip().title()
-                PS.park_ship(ship_name, ship_model)
-       
-        except ValueError:
-            print(colored("\nERRO:", "red", attrs=["bold"]) + " Valor inválido\n")
+                case 1:
+                    ship_name = str(input("\nQual o nome da nave? ")).strip().title()
+                    ship_model = str(input("Qual o modelo da nave? ")).strip().title()
+                    PS.park_ship(ship_name, ship_model)
+
+                case 2:
+                    ship_name = input("\nQual o nome da nave que irá sair? ").strip().title()
+                    PS.release_ship(ship_name)
+                    
+                case 3:
+                    PS.display_parking_lot()
+
+        except ValueError as e:
+            print(colored(f"\n{e}:", "red", attrs=["bold"]) + " Valor inválido\n")
             continue
 
 if __name__ == "__main__":

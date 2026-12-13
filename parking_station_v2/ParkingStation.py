@@ -84,9 +84,9 @@ class ParkingStation:
 
             cprint(f"\nNave {ship_name} adicionada ao pátio com sucesso!\n", "blue")
 
-        except KeyError:
+        except KeyError as e:
             # If the ship model does not exist, print an error message.
-            print(colored("\nERRO:", "red", attrs=["bold"]) + f" O modelo de nave {ship_model} não é aceito.\n")
+            print(colored(f"\n{e}:", "red", attrs=["bold"]) + f" O modelo de nave {ship_model} não é aceito.\n")
 
 
 
@@ -105,10 +105,10 @@ class ParkingStation:
 
             return f"\nO preço a ser pago pela nave {ship_name} é: $${price:,.2f}"
         
-        except KeyError:
-            print(colored("\nERRO:", "red", attrs=["bold"]) + " Nave não se encontra no sistema.\n")
-        except ValueError:
-            print(colored("\nERRO:", "red", attrs=["bold"]) + " Valor inválido.\n")
+        except KeyError as e:
+            print(colored(f"\n{e}:", "red", attrs=["bold"]) + " Nave não se encontra no sistema.\n")
+        except ValueError as e:
+            print(colored(f"\n{e}:", "red", attrs=["bold"]) + " Valor inválido.\n")
 
         
 
@@ -133,9 +133,9 @@ def get_valid_hours() -> float:
         try:
             time = float(input("\nQuanto tempo (em horas) ficou no pátio? ").strip())
             if time <= 0:
-                print(colored("\nERRO:", "red", attrs=["bold"]) + " O tempo deve ser maior que zero.\n")
+                print(colored(f"\n{e}:", "red", attrs=["bold"]) + " O tempo deve ser maior que zero.\n")
                 continue
             return time
         
-        except ValueError:
-            print(colored("\nERRO:", "red", attrs=["bold"]) + "Por favor, digite um número inteiro válido.\n")
+        except ValueError as e:
+            print(colored(f"\n{e}:", "red", attrs=["bold"]) + "Por favor, digite um número inteiro válido.\n")
