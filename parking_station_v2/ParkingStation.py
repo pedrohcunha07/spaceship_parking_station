@@ -23,7 +23,7 @@ class ParkingStation:
         # If price_sheet is None, initialize it as an empty dictionary
         self.price_sheet = price_sheet.copy() if price_sheet is not None else DEFAULT_PRICES.copy()
         
-        # If capacity is None, initialize it as 0
+
         self.capacity = 0 if capacity is None else capacity   
 
         # If csv_file_name is None or an empty string (i.e., "" after .strip()), set it to the default file_name
