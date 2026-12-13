@@ -12,15 +12,29 @@ DEFAULT_PRICES = {
 }
 
 class ParkingStation:
-    def __init__(self, price_sheet: dict[str, float] | None = None, capacity: int = 10, csv_file_name: str | Path | None = None):
+    def __init__(
+            self, 
+            price_sheet: dict[str, float] | None = None, 
+            capacity: None | int = 10, 
+            csv_file_name: str | Path | None = None
+            ):
+        
+        
         # If price_sheet is None, initialize it as an empty dictionary
-        self.price_sheet = price_sheet if price_sheet is not None else DEFAULT_PRICES.copy() 
+        self.price_sheet = price_sheet.copy() if price_sheet is not None else DEFAULT_PRICES.copy()
         
         # If capacity is None, initialize it as 0
-        self.capacity = capacity if capacity is not None else 0       
-        self.csv_file_name = csv_file_name if csv_file_name is not None else Path(__file__).with_name("parking_lot.csv")
+        self.capacity = 0 if capacity is None else capacity   
 
-        # Dictionary to store the parked ships, where the key is the ship name and the value is the ship model                                
+        # If csv_file_name is None or an empty string (i.e., "" after .strip()), set it to the default file_name
+        if csv_file_name is None or (
+            isinstance(csv_file_name, str) and not csv_file_name.strip()
+            ):
+            self.csv_file_name = Path(__file__).with_name("parking_lot.csv")
+
+        else:
+            self.csv_file_name = Path(csv_file_name)
+                            
         self.parking_lot: dict[str, str] = {}   
 
         self.headers = ["Ship Name", "Ship Model"]  # Headers for the CSV file                          
