@@ -2,8 +2,6 @@
 ## Parking lot register for Spaceships
 ### Project in Progress
 
-This project turned out to be the final project for the CS50's course **CS50P Introduction to Programming with Python by Harvard University** through the **edX** website. Inspired by a regular parking lot system, but based on the Star Wars universe as something I enjoy a lot and really liked making.
-
 This project demonstrates the use of Python's OOP Fundamentals, just as the basics like functions, conditionals, and exceptions cases. To CSV reading, writing and saving.
 
 ### Overview
@@ -60,4 +58,17 @@ The default model prices were expanded and adjusted compared with V1:
 ## How to install
 1. Download the project or clone this repository
 2. Open the project folder
-3. runs the `main.py` file, of any version of the project
+3. Import the `termcolor` library
+4. runs the `main.py` file, of any version of the project
+
+- Python v3.14 minimum
+- python3 -m pip install --upgrade termcolor -> to install the `termcolor` library
+
+## Libraries Used
+| Library | Purpose |
+| :--- | :--- |
+| Path | ... |
+| csv | ... |
+| termcolor | ... |
+
+
